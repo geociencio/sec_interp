@@ -4,6 +4,12 @@
 > **Analyzer**: 1.20.0
 > **Scope**: all public Python items in `core/`, `exporters/`, `gui/` and `plugin/`
 > **Status**: analysis only; no docstring rewrite yet
+>
+> **1.21.0 update (2026-11-30)**: `--check-types`, `Yields`, assert-raises,
+> stable JSON baselines and `# noqa: DOCSTRING_*` were added. Default profile is
+> now **847 errors / 63 warnings** (property handling); `--skip-short-docstrings`
+> remains **6 errors / 25 warnings** (5 `Returns`, 1 `Yields`). Use
+> `--generate-baseline` for incremental adoption.
 
 ## What 1.20.0 adds
 

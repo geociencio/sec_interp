@@ -1,3 +1,8 @@
+## [2026-11-30] Tooling: qgis-plugin-analyzer 1.21.0
+- **Achievement**: adopted 1.21.0; adds type checks, `Yields`, assert-raises, JSON baselines and `# noqa: DOCSTRING_*`.
+- **Audit**: default `docs validate` 847 errors/63 warnings; `--skip-short-docstrings` 6 errors/25 warnings (5 `Returns`, 1 `Yields`); no runtime impact.
+- **Verification**: 857 tests OK; quality score unchanged.
+
 ## [2026-11-29] Tooling: qgis-manage 0.18.1
 - **Achievement**: adopted 0.18.1; adds `qgis-manage docs validate` (analyzer 1.20 delegation), requires `qgis-plugin-analyzer>=1.20.0`, and completes its own docstrings.
 - **Verification**: `validate --strict --repo`, `package --repo-check`, `validate --zip`, `make compile` and `docs validate --skip-short-docstrings` (6 errors/21 warnings) PASS. Fresh package SHA `f1cfc44f…`; published 3.12.1 unchanged.
