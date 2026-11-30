@@ -11,7 +11,7 @@
         }
     },
     "summary": {
-        "total_sessions": 59,
+        "total_sessions": 60,
         "tasks_completed": 27,
         "overall_effectiveness_score": 0.97,
         "task_completion_rate": 1.0,
@@ -65,7 +65,7 @@
                 "MISSING_I18N": 0,
                 "total": 37
             },
-            "analyzed_at": "2026-11-30T04:31:23.885890+00:00"
+            "analyzed_at": "2026-11-30T05:30:15.207115+00:00"
         },
         "tests_local": {
             "date": "2026-11-30",
@@ -102,7 +102,7 @@
     },
     "last_session": {
         "date": "2026-11-30",
-        "topic": "analyzer_120_docs_audit",
+        "topic": "tooling_0181_1211_baseline",
         "tests_ok": 792,
         "quality_score": 56.4,
         "task_completion_rate": null,
@@ -112,6 +112,17 @@
         "status": "SUCCESS"
     },
     "history": [
+        {
+            "date": "2026-11-30",
+            "tests_ok": 792,
+            "quality_score": 56.4,
+            "task_completion_rate": null,
+            "retries": 0,
+            "stop_conditions_triggered": 0,
+            "tasks": [],
+            "status": "SUCCESS",
+            "session": "analyzer_120_docs_audit"
+        },
         {
             "date": "2026-11-19",
             "tests_ok": 792,

@@ -1,3 +1,8 @@
+## [2026-11-30] Session: tooling 0.18.1/1.21.1 & baseline gate
+- **Achievement**: adopted qgis-manage 0.18.1, analyzer 1.21.0/1.21.1, added `.docs-baseline.json` + `make docs-validate`, and fixed/closed the upstream baseline bug (issue #2).
+- **Verification**: 857 tests OK; docs gate reports no findings; 31/31 baseline entries suppressed.
+- **Maintenance**: [session_2026-11-30_tooling_0181_1211_baseline.md](maintenance/session_2026-11-30_tooling_0181_1211_baseline.md).
+
 ## [2026-11-30] Docs baseline gate + analyzer 1.21.1
 - **Achievement**: generated `.docs-baseline.json` (31 findings), added `make docs-validate` with `--skip-short-docstrings --strict`, and excluded the baseline from the plugin ZIP.
 - **Fix**: analyzer 1.21.1 fixes the null-key baseline round-trip (issue #2); the generated baseline now suppresses all 31 findings without manual normalization, and auto-regeneration is enabled again.

@@ -1,15 +1,16 @@
-# Next Steps (Updated 2026-11-29)
+# Next Steps (Updated 2026-11-30)
 
-**Session closed**: `analyzer_120_docs_audit` — see
-[`docs/maintenance/session_2026-11-29_analyzer_120_docs_audit.md`](../docs/maintenance/session_2026-11-29_analyzer_120_docs_audit.md).
+**Session closed**: `tooling_0181_1211_baseline` — see
+[`docs/maintenance/session_2026-11-30_tooling_0181_1211_baseline.md`](../docs/maintenance/session_2026-11-30_tooling_0181_1211_baseline.md).
 
 ## ✅ Current state
 
 - **Tooling (2026-11-30)**: `qgis-manage 0.18.1` and
   `qgis-plugin-analyzer 1.21.1` adopted; no plugin-runtime change.
-- **Docstring audit (2026-11-29)**: `docs validate` reports 858 default errors /
-  40 warnings, but only **6 errors / 21 warnings** with
-  `--skip-short-docstrings`; no gate enabled yet. Report:
+- **Docstring gate (2026-11-30)**: `docs validate` reports **847 default errors /
+  63 warnings**, or **6 errors / 25 warnings** with `--skip-short-docstrings`.
+  `.docs-baseline.json` (31 findings) and `make docs-validate --strict` are active.
+  Report:
   [`docs/research/qgis_plugin_analyzer_1.20_docstring_audit.md`](../docs/research/qgis_plugin_analyzer_1.20_docstring_audit.md).
 - **Docs/design (2026-11-01)**: `uv_modernization_guide.md` rewritten against the
   real QGIS/uv constraints; `docs/research/blendergis_export_design.md` defines the
