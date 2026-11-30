@@ -5,8 +5,8 @@
 
 ## ✅ Current state
 
-- **Tooling (2026-11-29)**: `qgis-manage 0.17.0` and
-  `qgis-plugin-analyzer 1.20.0` adopted; no plugin-runtime change.
+- **Tooling (2026-11-29)**: `qgis-manage 0.18.1` (adds `docs validate`, requires
+  analyzer 1.20) and `qgis-plugin-analyzer 1.20.0` adopted; no plugin-runtime change.
 - **Docstring audit (2026-11-29)**: `docs validate` reports 858 default errors /
   40 warnings, but only **6 errors / 21 warnings** with
   `--skip-short-docstrings`; no gate enabled yet. Report:

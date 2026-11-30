@@ -1,3 +1,7 @@
+## [2026-11-29] Tooling: qgis-manage 0.18.1
+- **Achievement**: adopted 0.18.1; adds `qgis-manage docs validate` (analyzer 1.20 delegation), requires `qgis-plugin-analyzer>=1.20.0`, and completes its own docstrings.
+- **Verification**: `validate --strict --repo`, `package --repo-check`, `validate --zip`, `make compile` and `docs validate --skip-short-docstrings` (6 errors/21 warnings) PASS. Fresh package SHA `f1cfc44f…`; published 3.12.1 unchanged.
+
 ## [2026-11-29] Session: analyzer 1.20 docstring audit
 - **Achievement**: adopted analyzer 1.20.0 and audited `docs validate`; default 858 errors / 40 warnings, `--skip-short-docstrings` 6 errors / 21 warnings. No gate enabled; six concrete `Returns`/`Yields` fixes identified.
 - **Report**: `docs/research/qgis_plugin_analyzer_1.20_docstring_audit.md`.
