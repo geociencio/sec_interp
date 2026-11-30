@@ -1,13 +1,16 @@
-# Next Steps (Updated 2026-11-18)
+# Next Steps (Updated 2026-11-29)
 
-**Session closed**: `qgis3d_wp0_wp3` — see
-[`docs/maintenance/session_2026-11-18_qgis3d_wp0_wp3.md`](../docs/maintenance/session_2026-11-18_qgis3d_wp0_wp3.md).
+**Session closed**: `analyzer_120_docs_audit` — see
+[`docs/maintenance/session_2026-11-29_analyzer_120_docs_audit.md`](../docs/maintenance/session_2026-11-29_analyzer_120_docs_audit.md).
 
 ## ✅ Current state
 
-- **Tooling (2026-11-18)**: `qgis-manage 0.17.0` (deterministic PathPolicy,
-  Deploy/Package workflows, atomic TOML, hardened inputs; no CLI changes) and
+- **Tooling (2026-11-29)**: `qgis-manage 0.17.0` and
   `qgis-plugin-analyzer 1.20.0` adopted; no plugin-runtime change.
+- **Docstring audit (2026-11-29)**: `docs validate` reports 858 default errors /
+  40 warnings, but only **6 errors / 21 warnings** with
+  `--skip-short-docstrings`; no gate enabled yet. Report:
+  [`docs/research/qgis_plugin_analyzer_1.20_docstring_audit.md`](../docs/research/qgis_plugin_analyzer_1.20_docstring_audit.md).
 - **Docs/design (2026-11-01)**: `uv_modernization_guide.md` rewritten against the
   real QGIS/uv constraints; `docs/research/blendergis_export_design.md` defines the
   `SectionFrame`, 3D layer contract and BlenderGIS bundle.

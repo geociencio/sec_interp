@@ -3,7 +3,7 @@
     "meta": {
         "description": "Agentic system operational metrics for SecInterp",
         "policy_ref": ".agent-state/memory/memory_policy.md",
-        "last_updated": "2026-11-19",
+        "last_updated": "2026-11-30",
         "last_updated_by": "sync_metrics.py (metrics truth reconciliation)",
         "tools": {
             "qgis-plugin-analyzer": "1.19.1",
@@ -11,7 +11,7 @@
         }
     },
     "summary": {
-        "total_sessions": 58,
+        "total_sessions": 59,
         "tasks_completed": 27,
         "overall_effectiveness_score": 0.97,
         "task_completion_rate": 1.0,
@@ -19,7 +19,7 @@
         "tests_ok": 792,
         "tests_ok_note": "tests_ok/test_count are the legacy static baseline kept for cross-file consistency; tests_static is the current static 'def test_' count and tests_executed is the runtime suite (local or Docker).",
         "quality_score_latest": 56.4,
-        "quality_score_latest_note": "Module Stability Score from qgis-analyzer (synced 2026-11-19).",
+        "quality_score_latest_note": "Module Stability Score from qgis-analyzer (synced 2026-11-30).",
         "maintainability_score": 99.9,
         "security_score": 100.0,
         "type_hint_coverage_params": 96.6,
@@ -47,7 +47,7 @@
     },
     "ground_truth_sources": {
         "qgis_analyzer": {
-            "date": "2026-11-19",
+            "date": "2026-11-30",
             "command": "uv run qgis-analyzer analyze . --max-cc 10",
             "output": "analysis_results/",
             "scores": {
@@ -65,10 +65,10 @@
                 "MISSING_I18N": 0,
                 "total": 37
             },
-            "analyzed_at": "2026-11-19T04:26:14.476113+00:00"
+            "analyzed_at": "2026-11-30T04:31:23.885890+00:00"
         },
         "tests_local": {
-            "date": "2026-11-19",
+            "date": "2026-11-30",
             "command": "PYTHONPATH=.. .venv/bin/python -m unittest discover tests",
             "result": "844 ran OK",
             "note": "Local mock-first suite; tests_static is the static 'def test_' count and Docker runs the grouped CI categories."
@@ -87,7 +87,7 @@
             "note": "ai-ctx 5.1.0 is context-only: it no longer computes QGIS/i18n/security scores. Quality metrics are single-sourced from qgis-analyzer."
         },
         "sync_metrics": {
-            "date": "2026-11-19",
+            "date": "2026-11-30",
             "command": "uv run python scripts/sync_metrics.py",
             "cc_gate": "PASS",
             "i18n_gate": "PASS"
@@ -101,8 +101,8 @@
         "human_escalations": 0
     },
     "last_session": {
-        "date": "2026-11-19",
-        "topic": "qgis3d_wp0_wp3",
+        "date": "2026-11-30",
+        "topic": "analyzer_120_docs_audit",
         "tests_ok": 792,
         "quality_score": 56.4,
         "task_completion_rate": null,
@@ -112,6 +112,17 @@
         "status": "SUCCESS"
     },
     "history": [
+        {
+            "date": "2026-11-19",
+            "tests_ok": 792,
+            "quality_score": 56.4,
+            "task_completion_rate": null,
+            "retries": 0,
+            "stop_conditions_triggered": 0,
+            "tasks": [],
+            "status": "SUCCESS",
+            "session": "qgis3d_wp0_wp3"
+        },
         {
             "date": "2026-11-02",
             "tests_ok": 792,

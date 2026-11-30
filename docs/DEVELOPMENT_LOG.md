@@ -1,3 +1,8 @@
+## [2026-11-29] Session: analyzer 1.20 docstring audit
+- **Achievement**: adopted analyzer 1.20.0 and audited `docs validate`; default 858 errors / 40 warnings, `--skip-short-docstrings` 6 errors / 21 warnings. No gate enabled; six concrete `Returns`/`Yields` fixes identified.
+- **Report**: `docs/research/qgis_plugin_analyzer_1.20_docstring_audit.md`.
+- **Maintenance**: [session_2026-11-29_analyzer_120_docs_audit.md](maintenance/session_2026-11-29_analyzer_120_docs_audit.md).
+
 ## [2026-11-29] Tooling: qgis-plugin-analyzer 1.20.0 + docstring audit
 - **Achievement**: adopted 1.20.0, which adds `docs validate` for `Args`/`Returns`/`Yields`/`Raises`. Initial audit: 858 errors / 40 warnings across 207 files and 1,081 public items; `--skip-short-docstrings` reduces this to **6 errors / 21 warnings**.
 - **Report**: `docs/research/qgis_plugin_analyzer_1.20_docstring_audit.md`.
