@@ -7,7 +7,7 @@
 
 - **Tooling (2026-11-18)**: `qgis-manage 0.17.0` (deterministic PathPolicy,
   Deploy/Package workflows, atomic TOML, hardened inputs; no CLI changes) and
-  `qgis-plugin-analyzer 1.19.2` adopted; no plugin-runtime change.
+  `qgis-plugin-analyzer 1.20.0` adopted; no plugin-runtime change.
 - **Docs/design (2026-11-01)**: `uv_modernization_guide.md` rewritten against the
   real QGIS/uv constraints; `docs/research/blendergis_export_design.md` defines the
   `SectionFrame`, 3D layer contract and BlenderGIS bundle.
@@ -28,7 +28,11 @@
 - **Tests**: **857 local OK** (2 real-Qt skipped); full `make docker-test`
   **exit 0** (43 + 295 + 40 + 373 + 78); real-Qt idempotency tests **2/2 OK**
   (one `changed` emission and one reset after two `connect_signals` calls).
-- **Analyzer**: `qgis-plugin-analyzer>=1.19.2` adopted. On this repo:
+- **Analyzer**: `qgis-plugin-analyzer>=1.20.0` adopted. `docs validate` audit:
+  **858 default errors**, but only **6 errors + 21 warnings** with
+  `--skip-short-docstrings` (see
+  [`docs/research/qgis_plugin_analyzer_1.20_docstring_audit.md`](../docs/research/qgis_plugin_analyzer_1.20_docstring_audit.md)).
+  On this repo:
   **12 unmatched signal paths** (down from 16): six `PreviewSidePanel`
   connections in `main_dialog.py` and six `task.*` connections in
   `preview_task_orchestrator.py`. R4–R6 are fixed in 1.19.2; these remaining
@@ -74,7 +78,10 @@
 10. **BlenderGIS export P0** — add `SectionFrame`, 3D topography/geology/structures,
    SHP bundle + manifest, metric CRS, per-unit geology, and a Blender 4.x smoke test
    (`docs/research/blendergis_export_design.md`).
-11. **Close qgis-plugin-analyzer issue #1** — R4–R6 are fixed in 1.19.2; verify the
+11. **Docstring gate** — fix the 6 `DOCSTRING_MISSING_RETURN` errors and review
+    the `DOCSTRING_UNKNOWN_RAISE` warnings before enabling
+    `docs validate --strict --skip-short-docstrings`.
+12. **Close qgis-plugin-analyzer issue #1** — R4–R6 are fixed in 1.19.2; verify the
    remaining 12 paths and close/update the issue.
 
 ## 🧾 Remaining debt (documented, non-blocking)

@@ -1,3 +1,8 @@
+## [2026-11-29] Tooling: qgis-plugin-analyzer 1.20.0 + docstring audit
+- **Achievement**: adopted 1.20.0, which adds `docs validate` for `Args`/`Returns`/`Yields`/`Raises`. Initial audit: 858 errors / 40 warnings across 207 files and 1,081 public items; `--skip-short-docstrings` reduces this to **6 errors / 21 warnings**.
+- **Report**: `docs/research/qgis_plugin_analyzer_1.20_docstring_audit.md`.
+- **Verification**: 857 tests OK; quality score unchanged; dependency/lock synced.
+
 ## [2026-11-18] Session: QGIS 3D WP0–WP3 & drillhole Z audit
 - **Achievement**: merged the first four QGIS 3D packages (SectionFrame, 3D layers, styles/extrusion, Settings toggle + manifest) in PRs #5–#7; 857 tests, mypy 107 files, CI green.
 - **Audit**: `drillhole_intervals_3d_real_secc1` has 195 complete intervals (195/195 match DillLith, continuous XYZ, monotonic Z), but starts at DEM elevations (329–564 m) rather than collar `Elevation (m)` (2110–2225 m); the collar Z field was likely empty. QGIS 3D display also needs a direct 3D renderer and a 20–30 m line width.
