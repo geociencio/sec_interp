@@ -29,7 +29,8 @@
 - [ ] **QGIS 3D WP4–WP5** — escena con DEM/VE/cámara de sección y consistencia de escala vertical.
 - [ ] **Auditoría Z de drillholes** — decidir collar vs DEM; la Z actual parte del DEM (329–564 m), no de `Elevation (m)` (2110–2225 m).
 - [ ] **BlenderGIS export P0** — `SectionFrame`, capas 3D de topografía/geología/estructuras, bundle SHP + manifiesto, CRS métrico y smoke test Blender 4.x.
-- [ ] **Docstrings** — corregir los 6 `DOCSTRING_MISSING_RETURN` y revisar los `DOCSTRING_UNKNOWN_RAISE`; luego activar `docs validate --strict --skip-short-docstrings`.
+- [x] **Docstring baseline** — `.docs-baseline.json` (31 findings) + `make docs-validate` con `--strict`; auto-regeneración desactivada por bug upstream.
+- [ ] **Docstrings** — corregir los 6 `DOCSTRING_MISSING_RETURN`/`Yields` y revisar los `DOCSTRING_UNKNOWN_RAISE`; después regenerar el baseline.
 - [ ] **Cerrar issue #1 de qgis-plugin-analyzer** — R4–R6 corregidos; verificar y cerrar con 1.20.0.
 - [ ] **Revisar las 12 rutas de señal restantes (P1)** — seis `PreviewSidePanel` + seis `task.*`; mover a `SignalManager`/ciclo de vida del orquestador.
 - [ ] **P1 opcional** — mover las conexiones de `PreviewSidePanel` y `SectionFeatureSelector` a `SignalManager`/`SectionPage` para cerrar el ciclo de vida.

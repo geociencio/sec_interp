@@ -1,0 +1,254 @@
+{
+  "schema": "qgis-analyzer-docs-baseline",
+  "schema_version": 1,
+  "entries": [
+    {
+      "file": "__init__.py",
+      "symbol": "<module>",
+      "code": "DOCSTRING_MISSING",
+      "section": "",
+      "expected": "",
+      "found": null
+    },
+    {
+      "file": "core/__init__.py",
+      "symbol": "<module>",
+      "code": "DOCSTRING_MISSING",
+      "section": "",
+      "expected": "",
+      "found": null
+    },
+    {
+      "file": "core/models/__init__.py",
+      "symbol": "<module>",
+      "code": "DOCSTRING_MISSING",
+      "section": "",
+      "expected": "",
+      "found": null
+    },
+    {
+      "file": "core/performance_metrics.py",
+      "symbol": "PerformanceMonitor.measure_operation",
+      "code": "DOCSTRING_MISSING_YIELD",
+      "section": "yields",
+      "expected": "",
+      "found": null
+    },
+    {
+      "file": "core/services/export/handlers/__init__.py",
+      "symbol": "<module>",
+      "code": "DOCSTRING_MISSING",
+      "section": "",
+      "expected": "",
+      "found": null
+    },
+    {
+      "file": "core/services/export/orchestrator.py",
+      "symbol": "ExportService._orchestrate_exports.topo_handler",
+      "code": "DOCSTRING_MISSING",
+      "section": "",
+      "expected": "",
+      "found": null
+    },
+    {
+      "file": "core/utils/__init__.py",
+      "symbol": "<module>",
+      "code": "DOCSTRING_MISSING",
+      "section": "",
+      "expected": "",
+      "found": null
+    },
+    {
+      "file": "core/utils/geometry_utils/__init__.py",
+      "symbol": "<module>",
+      "code": "DOCSTRING_MISSING",
+      "section": "",
+      "expected": "",
+      "found": null
+    },
+    {
+      "file": "core/validation/__init__.py",
+      "symbol": "<module>",
+      "code": "DOCSTRING_MISSING",
+      "section": "",
+      "expected": "",
+      "found": null
+    },
+    {
+      "file": "core/validation/validators.py",
+      "symbol": "coerce_type",
+      "code": "DOCSTRING_UNKNOWN_RAISE",
+      "section": "raises",
+      "expected": "",
+      "found": "ValidationError"
+    },
+    {
+      "file": "core/validation/validators.py",
+      "symbol": "validate_non_empty",
+      "code": "DOCSTRING_UNKNOWN_RAISE",
+      "section": "raises",
+      "expected": "",
+      "found": "ValidationError"
+    },
+    {
+      "file": "core/validation/validators.py",
+      "symbol": "validate_non_negative",
+      "code": "DOCSTRING_UNKNOWN_RAISE",
+      "section": "raises",
+      "expected": "",
+      "found": "ValidationError"
+    },
+    {
+      "file": "core/validation/validators.py",
+      "symbol": "validate_positive",
+      "code": "DOCSTRING_UNKNOWN_RAISE",
+      "section": "raises",
+      "expected": "",
+      "found": "ValidationError"
+    },
+    {
+      "file": "core/validation/validators.py",
+      "symbol": "validate_range",
+      "code": "DOCSTRING_UNKNOWN_RAISE",
+      "section": "raises",
+      "expected": "",
+      "found": "ValidationError"
+    },
+    {
+      "file": "exporters/__init__.py",
+      "symbol": "<module>",
+      "code": "DOCSTRING_MISSING",
+      "section": "",
+      "expected": "",
+      "found": null
+    },
+    {
+      "file": "exporters/profile_exporters.py",
+      "symbol": "AxesVectorExporter.export",
+      "code": "DOCSTRING_MISSING_RETURN",
+      "section": "returns",
+      "expected": "",
+      "found": null
+    },
+    {
+      "file": "exporters/profile_exporters.py",
+      "symbol": "GeologyVectorExporter.export",
+      "code": "DOCSTRING_MISSING_RETURN",
+      "section": "returns",
+      "expected": "",
+      "found": null
+    },
+    {
+      "file": "exporters/profile_exporters.py",
+      "symbol": "ProfileLineVectorExporter.export",
+      "code": "DOCSTRING_MISSING_RETURN",
+      "section": "returns",
+      "expected": "",
+      "found": null
+    },
+    {
+      "file": "exporters/profile_exporters.py",
+      "symbol": "StructureVectorExporter.export",
+      "code": "DOCSTRING_MISSING_RETURN",
+      "section": "returns",
+      "expected": "",
+      "found": null
+    },
+    {
+      "file": "exporters/qgis_io.py",
+      "symbol": "create_vector_writer",
+      "code": "DOCSTRING_MISSING_RAISES",
+      "section": "raises",
+      "expected": "OSError",
+      "found": null
+    },
+    {
+      "file": "exporters/qgis_io.py",
+      "symbol": "create_vector_writer",
+      "code": "DOCSTRING_MISSING_RAISES",
+      "section": "raises",
+      "expected": "OSError, ValueError",
+      "found": null
+    },
+    {
+      "file": "exporters/qgis_io.py",
+      "symbol": "create_vector_writer",
+      "code": "DOCSTRING_MISSING_RAISES",
+      "section": "raises",
+      "expected": "ValueError",
+      "found": null
+    },
+    {
+      "file": "gui/adapters/drillhole_extractor.py",
+      "symbol": "DrillholeExtractor.extract_context",
+      "code": "DOCSTRING_MISSING_RAISES",
+      "section": "raises",
+      "expected": "ValidationError",
+      "found": null
+    },
+    {
+      "file": "gui/adapters/drillhole_extractor.py",
+      "symbol": "DrillholeExtractor.extract_context",
+      "code": "DOCSTRING_MISSING_RAISES",
+      "section": "raises",
+      "expected": "ValidationError",
+      "found": null
+    },
+    {
+      "file": "gui/main_dialog.py",
+      "symbol": "SecInterpDialog.show_dialog",
+      "code": "DOCSTRING_MISSING_RETURN",
+      "section": "returns",
+      "expected": "",
+      "found": null
+    },
+    {
+      "file": "gui/renderers/__init__.py",
+      "symbol": "<module>",
+      "code": "DOCSTRING_MISSING",
+      "section": "",
+      "expected": "",
+      "found": null
+    },
+    {
+      "file": "gui/services/__init__.py",
+      "symbol": "<module>",
+      "code": "DOCSTRING_MISSING",
+      "section": "",
+      "expected": "",
+      "found": null
+    },
+    {
+      "file": "gui/tasks/__init__.py",
+      "symbol": "<module>",
+      "code": "DOCSTRING_MISSING",
+      "section": "",
+      "expected": "",
+      "found": null
+    },
+    {
+      "file": "gui/ui/__init__.py",
+      "symbol": "<module>",
+      "code": "DOCSTRING_MISSING",
+      "section": "",
+      "expected": "",
+      "found": null
+    },
+    {
+      "file": "gui/ui/pages/base_page.py",
+      "symbol": "BasePage.get_data",
+      "code": "DOCSTRING_MISSING_RAISES",
+      "section": "raises",
+      "expected": "NotImplementedError",
+      "found": null
+    },
+    {
+      "file": "gui/ui/pages/base_page.py",
+      "symbol": "BasePage.get_data",
+      "code": "DOCSTRING_MISSING_RAISES",
+      "section": "raises",
+      "expected": "NotImplementedError",
+      "found": null
+    }
+  ]
+}

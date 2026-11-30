@@ -1,3 +1,8 @@
+## [2026-11-30] Docs baseline gate
+- **Achievement**: generated and normalized `.docs-baseline.json` (31 findings), added `make docs-validate` with `--skip-short-docstrings --strict --no-auto-regenerate-baseline`, and excluded the baseline from the plugin ZIP.
+- **Finding**: analyzer 1.21's baseline generator writes `null` for `section`/`expected`; `load_baseline()` stringifies them to `"None"`, so the raw file only suppressed 7/31 findings. Normalized to empty strings; verified strict reports no findings.
+- **Verification**: `make docs-validate` RC 0; 857 tests OK; no runtime change.
+
 ## [2026-11-30] Tooling: qgis-plugin-analyzer 1.21.0
 - **Achievement**: adopted 1.21.0; adds type checks, `Yields`, assert-raises, JSON baselines and `# noqa: DOCSTRING_*`.
 - **Audit**: default `docs validate` 847 errors/63 warnings; `--skip-short-docstrings` 6 errors/25 warnings (5 `Returns`, 1 `Yields`); no runtime impact.

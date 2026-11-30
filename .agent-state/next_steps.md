@@ -36,6 +36,8 @@
   `--skip-short-docstrings` (see
   [`docs/research/qgis_plugin_analyzer_1.20_docstring_audit.md`](../docs/research/qgis_plugin_analyzer_1.20_docstring_audit.md)).
   1.21 adds JSON baselines and `# noqa: DOCSTRING_*` for incremental adoption.
+  `.docs-baseline.json` (31 findings) and `make docs-validate` are now in place;
+  auto-regeneration is disabled until the upstream null-key loader bug is fixed.
   On this repo:
   **12 unmatched signal paths** (down from 16): six `PreviewSidePanel`
   connections in `main_dialog.py` and six `task.*` connections in
@@ -82,9 +84,9 @@
 10. **BlenderGIS export P0** — add `SectionFrame`, 3D topography/geology/structures,
    SHP bundle + manifest, metric CRS, per-unit geology, and a Blender 4.x smoke test
    (`docs/research/blendergis_export_design.md`).
-11. **Docstring gate** — fix the 6 `DOCSTRING_MISSING_RETURN` errors and review
-    the `DOCSTRING_UNKNOWN_RAISE` warnings before enabling
-    `docs validate --strict --skip-short-docstrings`.
+11. **Docstring cleanup** — baseline gate is active (`make docs-validate`);
+    fix the 6 `DOCSTRING_MISSING_RETURN`/`Yields` entries and remove them from
+    the baseline. Review the 5 `DOCSTRING_UNKNOWN_RAISE` warnings.
 12. **Close qgis-plugin-analyzer issue #1** — R4–R6 are fixed in 1.19.2; verify the
    remaining 12 paths and close/update the issue.
 
