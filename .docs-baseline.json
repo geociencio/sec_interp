@@ -8,7 +8,7 @@
       "code": "DOCSTRING_MISSING",
       "section": "",
       "expected": "",
-      "found": null
+      "found": ""
     },
     {
       "file": "core/__init__.py",
@@ -16,7 +16,7 @@
       "code": "DOCSTRING_MISSING",
       "section": "",
       "expected": "",
-      "found": null
+      "found": ""
     },
     {
       "file": "core/models/__init__.py",
@@ -24,7 +24,7 @@
       "code": "DOCSTRING_MISSING",
       "section": "",
       "expected": "",
-      "found": null
+      "found": ""
     },
     {
       "file": "core/performance_metrics.py",
@@ -32,7 +32,7 @@
       "code": "DOCSTRING_MISSING_YIELD",
       "section": "yields",
       "expected": "",
-      "found": null
+      "found": ""
     },
     {
       "file": "core/services/export/handlers/__init__.py",
@@ -40,7 +40,7 @@
       "code": "DOCSTRING_MISSING",
       "section": "",
       "expected": "",
-      "found": null
+      "found": ""
     },
     {
       "file": "core/services/export/orchestrator.py",
@@ -48,7 +48,7 @@
       "code": "DOCSTRING_MISSING",
       "section": "",
       "expected": "",
-      "found": null
+      "found": ""
     },
     {
       "file": "core/utils/__init__.py",
@@ -56,7 +56,7 @@
       "code": "DOCSTRING_MISSING",
       "section": "",
       "expected": "",
-      "found": null
+      "found": ""
     },
     {
       "file": "core/utils/geometry_utils/__init__.py",
@@ -64,7 +64,7 @@
       "code": "DOCSTRING_MISSING",
       "section": "",
       "expected": "",
-      "found": null
+      "found": ""
     },
     {
       "file": "core/validation/__init__.py",
@@ -72,7 +72,7 @@
       "code": "DOCSTRING_MISSING",
       "section": "",
       "expected": "",
-      "found": null
+      "found": ""
     },
     {
       "file": "core/validation/validators.py",
@@ -120,7 +120,7 @@
       "code": "DOCSTRING_MISSING",
       "section": "",
       "expected": "",
-      "found": null
+      "found": ""
     },
     {
       "file": "exporters/profile_exporters.py",
@@ -128,7 +128,7 @@
       "code": "DOCSTRING_MISSING_RETURN",
       "section": "returns",
       "expected": "",
-      "found": null
+      "found": ""
     },
     {
       "file": "exporters/profile_exporters.py",
@@ -136,7 +136,7 @@
       "code": "DOCSTRING_MISSING_RETURN",
       "section": "returns",
       "expected": "",
-      "found": null
+      "found": ""
     },
     {
       "file": "exporters/profile_exporters.py",
@@ -144,7 +144,7 @@
       "code": "DOCSTRING_MISSING_RETURN",
       "section": "returns",
       "expected": "",
-      "found": null
+      "found": ""
     },
     {
       "file": "exporters/profile_exporters.py",
@@ -152,7 +152,7 @@
       "code": "DOCSTRING_MISSING_RETURN",
       "section": "returns",
       "expected": "",
-      "found": null
+      "found": ""
     },
     {
       "file": "exporters/qgis_io.py",
@@ -160,7 +160,7 @@
       "code": "DOCSTRING_MISSING_RAISES",
       "section": "raises",
       "expected": "OSError",
-      "found": null
+      "found": ""
     },
     {
       "file": "exporters/qgis_io.py",
@@ -168,7 +168,7 @@
       "code": "DOCSTRING_MISSING_RAISES",
       "section": "raises",
       "expected": "OSError, ValueError",
-      "found": null
+      "found": ""
     },
     {
       "file": "exporters/qgis_io.py",
@@ -176,7 +176,7 @@
       "code": "DOCSTRING_MISSING_RAISES",
       "section": "raises",
       "expected": "ValueError",
-      "found": null
+      "found": ""
     },
     {
       "file": "gui/adapters/drillhole_extractor.py",
@@ -184,7 +184,7 @@
       "code": "DOCSTRING_MISSING_RAISES",
       "section": "raises",
       "expected": "ValidationError",
-      "found": null
+      "found": ""
     },
     {
       "file": "gui/adapters/drillhole_extractor.py",
@@ -192,7 +192,7 @@
       "code": "DOCSTRING_MISSING_RAISES",
       "section": "raises",
       "expected": "ValidationError",
-      "found": null
+      "found": ""
     },
     {
       "file": "gui/main_dialog.py",
@@ -200,7 +200,7 @@
       "code": "DOCSTRING_MISSING_RETURN",
       "section": "returns",
       "expected": "",
-      "found": null
+      "found": ""
     },
     {
       "file": "gui/renderers/__init__.py",
@@ -208,7 +208,7 @@
       "code": "DOCSTRING_MISSING",
       "section": "",
       "expected": "",
-      "found": null
+      "found": ""
     },
     {
       "file": "gui/services/__init__.py",
@@ -216,7 +216,7 @@
       "code": "DOCSTRING_MISSING",
       "section": "",
       "expected": "",
-      "found": null
+      "found": ""
     },
     {
       "file": "gui/tasks/__init__.py",
@@ -224,7 +224,7 @@
       "code": "DOCSTRING_MISSING",
       "section": "",
       "expected": "",
-      "found": null
+      "found": ""
     },
     {
       "file": "gui/ui/__init__.py",
@@ -232,7 +232,7 @@
       "code": "DOCSTRING_MISSING",
       "section": "",
       "expected": "",
-      "found": null
+      "found": ""
     },
     {
       "file": "gui/ui/pages/base_page.py",
@@ -240,7 +240,7 @@
       "code": "DOCSTRING_MISSING_RAISES",
       "section": "raises",
       "expected": "NotImplementedError",
-      "found": null
+      "found": ""
     },
     {
       "file": "gui/ui/pages/base_page.py",
@@ -248,7 +248,7 @@
       "code": "DOCSTRING_MISSING_RAISES",
       "section": "raises",
       "expected": "NotImplementedError",
-      "found": null
+      "found": ""
     }
   ]
 }

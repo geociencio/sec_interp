@@ -21,7 +21,7 @@
 - [x] **v3.12.0 activo en el portal QGIS (2026-10-28)** — <https://plugins.qgis.org/plugins/sec_interp/>, marcado **QGIS 4 Ready**. El artefacto publicado aún tiene F811/E402 y el icono 23×24; Flake8 es informativo, así que fue aceptado. 3.12.1 queda como polish (lint limpio + icono 128×128).
 - [x] **Capturas USER_GUIDE 3.12.0** — 22 figuras integradas (sidebar de 6 entradas, Symbology/Interpretation), `ui_main_dialog_v26` y los `workflow_*` retirados, catálogo es al 100 %; staging en `docs/source/images_v3.12.0/` (ignorado).
 - [x] **P0 idempotencia de señales (2026-11-01)** — `SymbologyTab`/`UnitsEditorMixin` corregidos; 15 `changed.emit` + botón reset ya no se acumulan; 844 tests locales, Docker exit 0, integración Qt 2/2; analyzer 27→16 unmatched (los 16 restantes son R3/R5/R6 upstream).
-- [x] **`qgis-plugin-analyzer` 1.21.0** — dependencia/lock actualizados; `docs validate` auditado: 847 errores por defecto, 6 con `--skip-short-docstrings`; baseline/noqa disponibles. Informe en `docs/research/qgis_plugin_analyzer_1.20_docstring_audit.md`.
+- [x] **`qgis-plugin-analyzer` 1.21.1** — dependencia/lock actualizados; `docs validate` auditado: 847 errores por defecto, 6 con `--skip-short-docstrings`; baseline/noqa disponibles; issue #2 corregido. Informe en `docs/research/qgis_plugin_analyzer_1.20_docstring_audit.md`.
 - [x] **Smoke test QGIS 4.2.2 (2026-11-01)** — `MURALLA.qgs`, MCP fork 0.15.1: status/open/preview/ready/results/export **PASS**; PNG 1872×900, 130 248 B.
 
 ## 📌 Pendientes del proyecto
@@ -29,7 +29,7 @@
 - [ ] **QGIS 3D WP4–WP5** — escena con DEM/VE/cámara de sección y consistencia de escala vertical.
 - [ ] **Auditoría Z de drillholes** — decidir collar vs DEM; la Z actual parte del DEM (329–564 m), no de `Elevation (m)` (2110–2225 m).
 - [ ] **BlenderGIS export P0** — `SectionFrame`, capas 3D de topografía/geología/estructuras, bundle SHP + manifiesto, CRS métrico y smoke test Blender 4.x.
-- [x] **Docstring baseline** — `.docs-baseline.json` (31 findings) + `make docs-validate` con `--strict`; auto-regeneración desactivada por bug upstream.
+- [x] **Docstring baseline** — `.docs-baseline.json` (31 findings) + `make docs-validate` con `--strict`; baseline nativo y auto-regeneración operativa en 1.21.1.
 - [ ] **Docstrings** — corregir los 6 `DOCSTRING_MISSING_RETURN`/`Yields` y revisar los `DOCSTRING_UNKNOWN_RAISE`; después regenerar el baseline.
 - [ ] **Cerrar issue #1 de qgis-plugin-analyzer** — R4–R6 corregidos; verificar y cerrar con 1.20.0.
 - [ ] **Revisar las 12 rutas de señal restantes (P1)** — seis `PreviewSidePanel` + seis `task.*`; mover a `SignalManager`/ciclo de vida del orquestador.

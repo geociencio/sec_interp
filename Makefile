@@ -359,14 +359,10 @@ docs-validate:
 	@echo "-------------------------------------"
 	@echo "Docstring validation (Args/Returns/Yields/Raises)"
 	@echo "-------------------------------------"
-	@# The generated baseline stores null section/expected as "None"; the
-	@# checked-in baseline is normalized to empty strings for stable matching.
-	@# Keep auto-regeneration off until the upstream loader bug is fixed.
 	uv run qgis-analyzer docs validate . \
 		--style google \
 		--skip-short-docstrings \
 		--baseline .docs-baseline.json \
-		--no-auto-regenerate-baseline \
 		--strict
 
 # Pre-release validation (type check + analyzer + i18n + security + Qt6 + tests)

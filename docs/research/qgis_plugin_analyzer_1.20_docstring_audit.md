@@ -9,11 +9,10 @@
 > stable JSON baselines and `# noqa: DOCSTRING_*` were added. Default profile is
 > now **847 errors / 63 warnings** (property handling); `--skip-short-docstrings`
 > remains **6 errors / 25 warnings** (5 `Returns`, 1 `Yields`). Use
-> `--generate-baseline` for incremental adoption. SecInterp now keeps a
-> normalized 31-entry `.docs-baseline.json` and `make docs-validate`; the
-> generated file had `section`/`expected` as `null`, which the 1.21 loader
-> stringifies to `"None"` and therefore fails to match. The checked-in baseline
-> normalizes those fields to `""` and auto-regeneration stays off.
+> `--generate-baseline` for incremental adoption. SecInterp keeps a 31-entry
+> `.docs-baseline.json` and `make docs-validate`. 1.21.1 fixes the baseline
+> round-trip (issue #2): `section`/`expected` nulls are written and loaded as
+> empty strings, so the original workaround is no longer needed.
 
 ## What 1.20.0 adds
 

@@ -905,11 +905,11 @@ wheels = [
 
 [[package]]
 name = "qgis-plugin-analyzer"
-version = "1.21.0"
+version = "1.21.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/04/a8/2d6fb5643646c446a24e8632fba225979844257734f2b493ffdfb2b833d3/qgis_plugin_analyzer-1.21.0.tar.gz", hash = "sha256:4f9b28a875c51287158572717f0042463842abe1a27dbf0329cfdcc16ef8416d", size = 144836, upload-time = "2026-11-30T04:45:29.681Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c8/09/638c5c1017b2441897180dc205fd8bd02ce95d00aebff6f12506cb041790/qgis_plugin_analyzer-1.21.1.tar.gz", hash = "sha256:dd376a9c1b88adb84d6517cf6875d5222914fcf63a95d8e32b3771d577242f54", size = 144881, upload-time = "2026-11-30T05:21:33.889Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d6/d2/bd86fb76f6d9ca0434f8e4a81b3aedcfc39e784f68de8d5fec9d515fca1b/qgis_plugin_analyzer-1.21.0-py3-none-any.whl", hash = "sha256:ebf137aa032263afd8d407fa9615fe397e4d1dbebcc8a4f68680b02594367976", size = 183618, upload-time = "2026-11-30T04:45:28.63Z" },
+    { url = "https://files.pythonhosted.org/packages/74/73/c33128a7f2f04f2057d67b22d266b35c0559982bbc6cbde68f4dcdf8437f/qgis_plugin_analyzer-1.21.1-py3-none-any.whl", hash = "sha256:c63986f299397736407199b3edc0bee3a18711607400baa65a5365ac2390e091", size = 183670, upload-time = "2026-11-30T05:21:32.457Z" },
 ]
 
 [[package]]
@@ -1031,7 +1031,7 @@ dev = [
     { name = "networkx", specifier = ">=3.0" },
     { name = "pre-commit", specifier = ">=4.7.0" },
     { name = "qgis-manage", specifier = ">=0.18.1" },
-    { name = "qgis-plugin-analyzer", specifier = ">=1.21.0" },
+    { name = "qgis-plugin-analyzer", specifier = ">=1.21.1" },
     { name = "qgis-stubs", specifier = ">=0.2.0.post1" },
     { name = "ruff", specifier = ">=0.17.1" },
     { name = "setuptools", specifier = ">=70.0.0" },

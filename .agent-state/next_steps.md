@@ -6,7 +6,7 @@
 ## ✅ Current state
 
 - **Tooling (2026-11-30)**: `qgis-manage 0.18.1` and
-  `qgis-plugin-analyzer 1.21.0` adopted; no plugin-runtime change.
+  `qgis-plugin-analyzer 1.21.1` adopted; no plugin-runtime change.
 - **Docstring audit (2026-11-29)**: `docs validate` reports 858 default errors /
   40 warnings, but only **6 errors / 21 warnings** with
   `--skip-short-docstrings`; no gate enabled yet. Report:
@@ -31,13 +31,13 @@
 - **Tests**: **857 local OK** (2 real-Qt skipped); full `make docker-test`
   **exit 0** (43 + 295 + 40 + 373 + 78); real-Qt idempotency tests **2/2 OK**
   (one `changed` emission and one reset after two `connect_signals` calls).
-- **Analyzer**: `qgis-plugin-analyzer>=1.21.0` adopted. `docs validate` audit:
+- **Analyzer**: `qgis-plugin-analyzer>=1.21.1` adopted. `docs validate` audit:
   **847 default errors / 63 warnings**, and **6 errors / 25 warnings** with
   `--skip-short-docstrings` (see
   [`docs/research/qgis_plugin_analyzer_1.20_docstring_audit.md`](../docs/research/qgis_plugin_analyzer_1.20_docstring_audit.md)).
   1.21 adds JSON baselines and `# noqa: DOCSTRING_*` for incremental adoption.
   `.docs-baseline.json` (31 findings) and `make docs-validate` are now in place;
-  auto-regeneration is disabled until the upstream null-key loader bug is fixed.
+  1.21.1 fixed the null-key baseline bug (issue #2 closed).
   On this repo:
   **12 unmatched signal paths** (down from 16): six `PreviewSidePanel`
   connections in `main_dialog.py` and six `task.*` connections in
