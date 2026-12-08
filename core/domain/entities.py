@@ -54,6 +54,11 @@ class StructureMeasurement:
         original_dip: True dip measured in the field.
         original_strike: True strike (azimuth) measured in the field.
         attributes: Dictionary containing original feature attributes.
+        dip_dir: Dip-direction azimuth (0-360), perpendicular to the strike.
+            Derived from ``original_strike`` and the dip-direction label;
+            ``None`` when the label is absent.
+        source_point: Source map coordinate ``(x, y)`` of the measurement,
+            when available at extraction.
 
     """
 
@@ -63,6 +68,8 @@ class StructureMeasurement:
     original_dip: float
     original_strike: float
     attributes: dict[str, Any]
+    dip_dir: float | None = None
+    source_point: tuple[float, float] | None = None
 
 
 @dataclass

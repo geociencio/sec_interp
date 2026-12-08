@@ -57,6 +57,7 @@ def parse_strike(value: Any) -> float | None:
         .replace("°", "")
         .replace("º", "")
         .replace("ø", "")
+        .replace("\ufffd", "")
         .replace("O", "")
         .strip()
         .upper()
@@ -76,6 +77,11 @@ def parse_strike(value: Any) -> float | None:
     # but only if it's NOT followed by a dip-like cardinal direction (e.g. "45 SE")
     # or preceded by a "DIP:"-like label.
     if re.search(r"(?:DIP|BUZA|PEND)", text):
+        return None
+
+    # Fail-loud: a quadrant that lost its E/W (e.g. "N 15" after mojibake or an
+    # invalid cardinal like "N 15 X") must not silently return the bare angle.
+    if re.search(r"\b[NS]\s*\d+(?:\.\d+)?\s*(?![EW])", text):
         return None
 
     numeric_match = re.search(r"(\d+\.?\d*)", text)
@@ -116,6 +122,7 @@ def parse_dip(value: Any) -> tuple[float | None, float | None]:
         .replace("°", "")
         .replace("º", "")
         .replace("ø", "")
+        .replace("\ufffd", "")
         .replace("O", "")
         .strip()
         .upper()
@@ -187,6 +194,76 @@ def cardinal_to_azimuth(text: str) -> float | None:
     }
 
     return table.get(text)
+
+
+def _angular_distance(a: float, b: float) -> float:
+    """Return the shortest angular distance in degrees between two azimuths."""
+    delta = abs(a - b) % 360.0
+    return min(delta, 360.0 - delta)
+
+
+def _coerce_dip_direction_hint(value: Any) -> float | None:
+    """Normalize a dip-direction hint to an azimuth (0-360), or None.
+
+    Accepts a cardinal label (``"SW"``), a cardinal-centre azimuth such as the
+    one ``parse_dip`` returns (``225``), or a numeric azimuth string.
+    """
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return float(value) % 360.0
+
+    text = (
+        str(value)
+        .replace("°", "")
+        .replace("º", "")
+        .replace("ø", "")
+        .replace("\ufffd", "")
+        .strip()
+        .upper()
+    )
+    cardinal = cardinal_to_azimuth(text)
+    if cardinal is not None:
+        return cardinal
+    try:
+        return float(text) % 360.0
+    except (ValueError, TypeError):
+        return None
+
+
+def dip_direction_from_strike(strike: Any, dip_direction: Any) -> float | None:
+    """Derive the dip-direction azimuth perpendicular to a strike azimuth.
+
+    The dip direction of a plane is always 90° from its strike. A dip-direction
+    *hint* — a cardinal label (``"SW"``) or the cardinal-centre azimuth a label
+    maps to (``225`` for ``"SW"``) — selects which of the two perpendiculars is
+    intended. The result is the perpendicular whose angular distance to the hint
+    is smallest.
+
+    Args:
+        strike: Strike azimuth (0-360).
+        dip_direction: Dip-direction hint; ``None`` returns ``None``.
+
+    Returns:
+        Dip-direction azimuth (0-360), or ``None`` when the inputs are invalid.
+
+    """
+    if strike is None or dip_direction is None:
+        return None
+    try:
+        strike_az = float(strike) % 360.0
+    except (TypeError, ValueError):
+        return None
+
+    hint = _coerce_dip_direction_hint(dip_direction)
+    if hint is None:
+        return None
+
+    candidate_plus = (strike_az + 90.0) % 360.0
+    candidate_minus = (strike_az - 90.0) % 360.0
+    if _angular_distance(candidate_plus, hint) <= _angular_distance(candidate_minus, hint):
+        return candidate_plus
+    return candidate_minus
 
 
 def extract_feature_attributes(feature: Any) -> dict[str, Any]:

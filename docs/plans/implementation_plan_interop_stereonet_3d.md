@@ -1,7 +1,7 @@
 # Implementation Plan: Result Hand-off — Structural Attitudes & 3D Map View (in QGIS)
 
 **Phase**: post-v3.10.0 backlog (candidate v3.11.x)
-**Status**: 📝 PLAN — **scope confirmed 2026-10-11, deferred for future implementation** (no code written)
+**Status**: ✅ **Phase A implemented 2026-12-08** (attitude export: `dip_dir`/`dip`/`strike` + `source_point`); Phase B/C pending. Original scope confirmed 2026-10-11.
 **Created**: 2026-10-11
 **Origin**: ecosystem deep scan — `.agent-state/history/ecosystem_comparison_2026-10-11.md`
 **References (verified)**: `core/domain/entities.py:46-66` (`StructureMeasurement`),
@@ -146,7 +146,7 @@ stays in QGIS.
 - A round-trip assertion: the emitted header matches the documented stereonet-plugin
   contract.
 
-**Implementation steps (ready)**
+**Implementation steps (✅ implemented 2026-12-08)**
 
 1. `core/domain/entities.py` — add `dip_dir: float | None = None` and
    `source_point: tuple[float, float] | None = None` to `StructureMeasurement`

@@ -238,11 +238,12 @@ class StructureVectorExporter(BaseExporter):
         if structural_data:
             first_attrs = structural_data[0].attributes
             for key in first_attrs:
-                fields.append(QgsField(key, QMetaType.Type.QString))
+                if fields.indexOf(key) == -1:
+                    fields.append(QgsField(key, QMetaType.Type.QString))
 
-        fields.append(QgsField("app_dip", QMetaType.Type.Double))
-        fields.append(QgsField("dist", QMetaType.Type.Double))
-        fields.append(QgsField("elev", QMetaType.Type.Double))
+        for name in ("app_dip", "dist", "elev", "dip", "strike", "dip_dir", "x", "y"):
+            if fields.indexOf(name) == -1:
+                fields.append(QgsField(name, QMetaType.Type.Double))
         return fields
 
     def _create_structure_feature(
@@ -263,6 +264,15 @@ class StructureVectorExporter(BaseExporter):
         feat["app_dip"] = m.apparent_dip
         feat["dist"] = m.distance
         feat["elev"] = m.elevation
+        if m.original_dip is not None:
+            feat["dip"] = m.original_dip
+        if m.original_strike is not None:
+            feat["strike"] = m.original_strike
+        if m.dip_dir is not None:
+            feat["dip_dir"] = m.dip_dir
+        if m.source_point is not None:
+            feat["x"] = m.source_point[0]
+            feat["y"] = m.source_point[1]
         return feat
 
     def _calculate_dip_geometry(self, m: Any, line_length: float) -> QgsGeometry:

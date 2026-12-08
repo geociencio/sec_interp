@@ -27,6 +27,7 @@ from .geology import (
 # Structural data parsing and attribute extraction
 from .parsing import (
     cardinal_to_azimuth,
+    dip_direction_from_strike,
     extract_feature_attributes,
     parse_dip,
     parse_strike,
@@ -64,6 +65,8 @@ __all__ = [
     "cardinal_to_azimuth",
     # Rendering
     "create_coordinate_transform",
+    # Parsing
+    "dip_direction_from_strike",
     # Parsing
     "extract_feature_attributes",
     # Sampling
