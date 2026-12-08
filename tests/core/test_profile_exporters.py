@@ -2,24 +2,20 @@
 
 from pathlib import Path
 from unittest.mock import MagicMock, patch
-from tests.base_test import BaseTestCase
+
 from qgis.core import (
-    QgsPointXY,
-    QgsFields,
-    QgsField,
-    QgsFeature,
-    QgsGeometry,
     QgsCoordinateReferenceSystem,
+    QgsFields,
     QgsVectorFileWriter,
 )
-from qgis.PyQt.QtCore import QMetaType
 
 from sec_interp.exporters.profile_exporters import (
-    ProfileLineVectorExporter,
-    GeologyVectorExporter,
-    StructureVectorExporter,
     AxesVectorExporter,
+    GeologyVectorExporter,
+    ProfileLineVectorExporter,
+    StructureVectorExporter,
 )
+from tests.base_test import BaseTestCase
 
 
 class TestProfileExporters(BaseTestCase):
@@ -109,6 +105,18 @@ class TestProfileExporters(BaseTestCase):
         feat = exporter._create_structure_feature(m, QgsFields(), 4.0)
         self.assertIsNotNone(feat)
 
+    def test_structure_fields_include_attitude_columns(self):
+        """Structure exporter exposes dip/strike/dip_dir/x/y fields."""
+        exporter = StructureVectorExporter(self.settings)
+        m = MagicMock()
+        m.attributes = {"type": "foliation"}
+
+        fields = exporter._create_structure_fields([m])
+        names = fields.names()
+
+        for expected in ("dip", "strike", "dip_dir", "x", "y", "app_dip", "dist", "elev"):
+            self.assertIn(expected, names)
+
     @patch("sec_interp.exporters.profile_exporters.scu_io.create_vector_writer")
     def test_axes_exporter_success(self, mock_writer_factory):
         """Test successful export of profile axes."""
@@ -147,19 +155,13 @@ class TestProfileExporters(BaseTestCase):
             )
 
             data = {"geology_data": [MagicMock()], "crs": self.crs}
-            self.assertFalse(
-                GeologyVectorExporter(self.settings).export(self.output_path, data)
-            )
+            self.assertFalse(GeologyVectorExporter(self.settings).export(self.output_path, data))
 
             data = {"structural_data": [MagicMock()], "crs": self.crs}
-            self.assertFalse(
-                StructureVectorExporter(self.settings).export(self.output_path, data)
-            )
+            self.assertFalse(StructureVectorExporter(self.settings).export(self.output_path, data))
 
             data = {"profile_data": [(0, 0)], "crs": self.crs}
-            self.assertFalse(
-                AxesVectorExporter(self.settings).export(self.output_path, data)
-            )
+            self.assertFalse(AxesVectorExporter(self.settings).export(self.output_path, data))
 
     def test_geology_fields_empty(self):
         """Test _create_geology_fields with empty data."""
@@ -176,18 +178,14 @@ class TestProfileExporters(BaseTestCase):
             AxesVectorExporter(self.settings),
         ]
         for exporter in exporters:
-            self.assertEqual(
-                exporter.get_supported_extensions(), [".shp", ".gpkg", ".dxf"]
-            )
+            self.assertEqual(exporter.get_supported_extensions(), [".shp", ".gpkg", ".dxf"])
 
     @patch("sec_interp.exporters.profile_exporters.scu_io.create_vector_writer")
     def test_profile_line_exporter_null_geom(self, mock_writer_func):
         """Test profile line exporter with null geometry."""
         exporter = ProfileLineVectorExporter(self.settings)
         # Patch QgsGeometry via the module where it is imported/used
-        with patch(
-            "sec_interp.exporters.profile_exporters.QgsGeometry"
-        ) as mock_geom_cls:
+        with patch("sec_interp.exporters.profile_exporters.QgsGeometry") as mock_geom_cls:
             mock_geom = MagicMock()
             mock_geom.isNull.return_value = True
             mock_geom_cls.fromPolylineXY.return_value = mock_geom

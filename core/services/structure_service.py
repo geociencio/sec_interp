@@ -133,7 +133,7 @@ class StructureService(IStructureService, TranslatableMixin):
         if not parsed_data:
             return None
 
-        strike, dip_angle, app_dip = parsed_data
+        strike, dip_angle, app_dip, dip_dir = parsed_data
 
         # Create object
         return StructureMeasurement(
@@ -143,6 +143,8 @@ class StructureService(IStructureService, TranslatableMixin):
             original_dip=dip_angle,
             original_strike=strike,
             attributes=data.get("attributes", {}),
+            dip_dir=dip_dir,
+            source_point=point,
         )
 
     def _parse_structural_data(
@@ -151,7 +153,7 @@ class StructureService(IStructureService, TranslatableMixin):
         strike_field: str,
         dip_field: str,
         line_az: float,
-    ) -> tuple[float, float, float] | None:
+    ) -> tuple[float, float, float, float | None] | None:
         """Parse strike and dip attributes and calculate apparent dip.
 
         Args:
@@ -161,7 +163,7 @@ class StructureService(IStructureService, TranslatableMixin):
             line_az: Azimuth of the section line.
 
         Returns:
-            Tuple (strike, dip, apparent_dip) or None if parsing fails.
+            Tuple (strike, dip, apparent_dip, dip_dir) or None if parsing fails.
 
         """
         try:
@@ -171,7 +173,7 @@ class StructureService(IStructureService, TranslatableMixin):
             return None
 
         strike = scu.parse_strike(strike_raw)
-        dip_angle, _ = scu.parse_dip(dip_raw)
+        dip_angle, dip_dir_hint = scu.parse_dip(dip_raw)
 
         if strike is None or dip_angle is None:
             return None
@@ -184,4 +186,5 @@ class StructureService(IStructureService, TranslatableMixin):
             return None
 
         app_dip = scu.calculate_apparent_dip(strike, dip_angle, line_az)
-        return strike, dip_angle, app_dip
+        dip_dir = scu.dip_direction_from_strike(strike, dip_dir_hint)
+        return strike, dip_angle, app_dip, dip_dir

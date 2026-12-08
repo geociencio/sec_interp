@@ -249,9 +249,10 @@ class TestStructureServiceParseData(BaseIntegrationTest):
         result = self.service._parse_structural_data(attrs, "strike", "dip", 0.0)
 
         self.assertIsNotNone(result)
-        strike, dip, app_dip = result
+        strike, dip, app_dip, dip_dir = result
         self.assertAlmostEqual(strike, 90.0, places=1)
         self.assertAlmostEqual(dip, 45.0, places=1)
+        self.assertIsNone(dip_dir)
 
     def test_section_parallel_strike_gives_zero_apparent_dip(self) -> None:
         """Strike parallel to the section line should yield near-zero apparent dip."""
@@ -259,7 +260,7 @@ class TestStructureServiceParseData(BaseIntegrationTest):
         attrs = {"strike": 90.0, "dip": 60.0}
         result = self.service._parse_structural_data(attrs, "strike", "dip", 90.0)
         self.assertIsNotNone(result)
-        _, _, app_dip = result
+        _, _, app_dip, _dip_dir = result
         self.assertAlmostEqual(abs(app_dip), 0.0, places=1)
 
     def test_section_perpendicular_strike_gives_full_dip(self) -> None:
@@ -268,7 +269,7 @@ class TestStructureServiceParseData(BaseIntegrationTest):
         attrs = {"strike": 90.0, "dip": 45.0}
         result = self.service._parse_structural_data(attrs, "strike", "dip", 0.0)
         self.assertIsNotNone(result)
-        _, dip, app_dip = result
+        _, dip, app_dip, _dip_dir = result
         self.assertAlmostEqual(abs(app_dip), dip, places=0)
 
     def test_none_strike_returns_none(self) -> None:
