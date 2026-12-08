@@ -107,7 +107,10 @@ Example: β = 255 → α_RHR = 165 (i.e. `S15E`).
 > not a property of the plane. Any pipeline that hands strike to stereonet
 > software must say which one it is exporting.
 
-### 3.4 Full chain (worked example from the sample data)
+### 3.4 Full chain (worked example from the sample data) — **canonical case**
+
+> **Confirmed by the user (2026-12-08)** and registered as the reference fixture for
+> Phase A unit tests: `N15W/22SW → (strike 345, dip 22, dip_dir 255)`.
 
 Given `RUMBO = N 15° W`, `ECHADO = 22° SW`:
 
@@ -119,6 +122,14 @@ Given `RUMBO = N 15° W`, `ECHADO = 22° SW`:
 | Label `SW` selects | **β = 255** |
 | RHR strike | `(255 − 90) mod 360 = 165` (`S15E`) |
 | Dip/dip direction | `22 / 255` |
+
+Cross-check of the equivalent notations for this one plane:
+
+| Convention | Value |
+| :--- | :--- |
+| Quadrant | `N15W / 22SW` |
+| Dip / dip direction | `22 / 255` |
+| RHR strike / dip | `165 / 22` |
 
 ---
 

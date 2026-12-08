@@ -11,6 +11,8 @@
 `core/services/export/handlers/structures.py:32-90` (`export_structures`),
 `exporters/__init__.py:54-81` (`get_exporter`), `core/utils/parsing.py:32` (`parse_strike`),
 `core/utils/spatial.py` (`calculate_apparent_dip`, `calculate_line_azimuth`).
+**Orientation theory** (2026-12-08): [`docs/research/strike_dip_planar_conventions.md`](../research/strike_dip_planar_conventions.md)
+— fundamentals, full conversion matrix, cardinal-centre pitfall, and a code audit of the strike/dip pipeline.
 
 ---
 
@@ -107,6 +109,11 @@ stays in QGIS.
     returns the wrong azimuth** (`N 15° W → 15` instead of `345`). The import must use the
     correct encoding; consider hardening `parse_strike` to refuse a quadrant that lost its
     E/W (or to strip U+FFFD).
+- **Canonical case (confirmed 2026-12-08)** — `N 15° W / 22° SW → (strike 345, dip 22,
+  dip_dir 255)`. The two dip directions perpendicular to `N15W` are `75` (NE) and `255`
+  (SW); the `SW` label selects `255`. Equivalently: dip/dip-direction `22/255`, RHR
+  strike/dip `165/22` (`165 + 90 = 255`). This is the reference fixture for the unit
+  tests; see [`strike_dip_planar_conventions.md`](../research/strike_dip_planar_conventions.md) §3.4.
 - Output a `dip_dir` + `dip` pair as the **primary** orientation (what a QGIS stereonet
   plugin plots), with `strike` kept as an auxiliary column.
 - Output **both** a CSV and a GeoPackage point layer (confirmed), with the same columns.
@@ -138,6 +145,33 @@ stays in QGIS.
 - `tests/exporters/` — the CSV/GeoPackage carries `dip_dir/dip/strike/x/y`.
 - A round-trip assertion: the emitted header matches the documented stereonet-plugin
   contract.
+
+**Implementation steps (ready)**
+
+1. `core/domain/entities.py` — add `dip_dir: float | None = None` and
+   `source_point: tuple[float, float] | None = None` to `StructureMeasurement`
+   (default `None`, backward-compatible).
+2. `core/utils/parsing.py` — add a pure helper
+   `dip_direction_from_strike(strike: float, label: str | None) -> float | None`
+   that returns `(strike ± 90) mod 360`, choosing the candidate whose quadrant
+   matches `label`; fall back to a numeric dip-direction column when provided.
+   Do **not** return `cardinal_to_azimuth(label)`.
+3. `core/services/structure_service.py` — populate `source_point` from the `point`
+   already in hand (`:121`) and set `dip_dir` via the new helper.
+4. `exporters/profile_exporters.py` — add `dip`, `strike`, `dip_dir`, `x`, `y`
+   to `_create_structure_fields` and populate them.
+5. `core/services/export/handlers/structures.py` — add a `structural_attitudes.csv`
+   writer (header `dip_dir,dip,strike,app_dip,dist,elev,x,y,...`) alongside
+   `structural_profile.csv`, and route the attitude columns into the vector exporter.
+6. Encoding — pin the CSV encoding (Latin-1 for `basedatosestruct.csv`; strip U+FFFD),
+   and harden `parse_strike` to return `None` when a quadrant loses its E/W.
+7. Tests — quadrant→azimuth table (`NθE/SθE/SθW/NθW`), the canonical fixture
+   (`N15W/22SW → 345, 22, 255`), signed apparent-dip boundaries
+   (`A = α ± 90 → ±δ`, `A = α → 0`), and the emitted-header round-trip.
+8. Docs — a short "Interoperability" note (Phase C) documenting the column contract.
+
+> Order vs Phase B: per §8-Q4 the 3D items ship first; these Phase A steps are ready
+> to execute immediately when the session picks them up.
 
 ---
 
@@ -234,11 +268,13 @@ interfaces.
 
 1. **Scope** — *settled 2026-10-11*: visualization stays **entirely in QGIS** (canvas,
    3D Map View, existing stereonet plugins); SecInterp only produces layers/fields.
-2. **Orientation semantics** — *resolved 2026-10-11*: `RUMBO N15W` → strike 345;
-   `ECHADO 22 SW` → dip 22. **Dip direction is perpendicular to strike**:
-   `dip_dir = strike − 90` on the SW side (`345 − 90 = 255`) or `strike + 90` on the NE
-   side (`= 75`), chosen by the label. Export uses **dip + dip_dir** as the primary pair
-   (strike auxiliary); the text dip is authoritative over the numeric column.
+2. **Orientation semantics** — *resolved 2026-10-11, re-confirmed 2026-12-08*:
+   `RUMBO N15W` → strike 345; `ECHADO 22 SW` → dip 22. **Dip direction is perpendicular
+   to strike**: `dip_dir = strike − 90` on the SW side (`345 − 90 = 255`) or
+   `strike + 90` on the NE side (`= 75`), chosen by the label. Export uses
+   **dip + dip_dir** as the primary pair (strike auxiliary); the text dip is authoritative
+   over the numeric column. Canonical fixture: `N15W/22SW → (345, 22, 255)` — see
+   [`strike_dip_planar_conventions.md`](../research/strike_dip_planar_conventions.md).
 3. **Source coords** — *answered 2026-10-11*: **extend the core DTO** with `source_point`.
 4. **Priority** — *settled 2026-10-11*: build the **3D Map View** items first
    (B1 → B3 → B2 → B4, see §9), then Phase A (stereonet). All four 3D items are wanted.
