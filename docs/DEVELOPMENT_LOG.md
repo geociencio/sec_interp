@@ -1,3 +1,8 @@
+## [2026-12-08] Session: strike/dip research & Phase A structural attitudes
+- **Achievement**: wrote the planar-convention research and linked it to the interop plan; registered the canonical `N15W/22SW → (345, 22, 255)` fixture; implemented Phase A (`dip_dir`/`source_point`, attitude columns, `structural_attitudes.csv`, parser hardening).
+- **Verification**: 869 tests OK; mypy 107 files; Ruff/Flake8/docs/CI green. Merged in PR #8 (`a18fd01c`).
+- **Maintenance**: [session_2026-12-08_phase_a_structural_attitudes.md](maintenance/session_2026-12-08_phase_a_structural_attitudes.md).
+
 ## [2026-11-30] Session: tooling 0.18.1/1.21.1 & baseline gate
 - **Achievement**: adopted qgis-manage 0.18.1, analyzer 1.21.0/1.21.1, added `.docs-baseline.json` + `make docs-validate`, and fixed/closed the upstream baseline bug (issue #2).
 - **Verification**: 857 tests OK; docs gate reports no findings; 31/31 baseline entries suppressed.

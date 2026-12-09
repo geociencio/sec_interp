@@ -1,12 +1,16 @@
-# Next Steps (Updated 2026-11-30)
+# Next Steps (Updated 2026-12-08)
 
-**Session closed**: `tooling_0181_1211_baseline` — see
-[`docs/maintenance/session_2026-11-30_tooling_0181_1211_baseline.md`](../docs/maintenance/session_2026-11-30_tooling_0181_1211_baseline.md).
+**Session closed**: `phase_a_structural_attitudes` — see
+[`docs/maintenance/session_2026-12-08_phase_a_structural_attitudes.md`](../docs/maintenance/session_2026-12-08_phase_a_structural_attitudes.md).
 
 ## ✅ Current state
 
 - **Tooling (2026-11-30)**: `qgis-manage 0.18.1` and
   `qgis-plugin-analyzer 1.21.1` adopted; no plugin-runtime change.
+- **Phase A structural attitudes (2026-12-08)**: research + canonical case
+  (`N15W/22SW → 345, 22, 255`); `StructureMeasurement` now carries `dip_dir` and
+  `source_point`; the vector exporter exposes `dip/strike/dip_dir/x/y`; a
+  `structural_attitudes.csv` is written. Merged in PR #8 (`a18fd01c`).
 - **Docstring gate (2026-11-30)**: `docs validate` reports **847 default errors /
   63 warnings**, or **6 errors / 25 warnings** with `--skip-short-docstrings`.
   `.docs-baseline.json` (31 findings) and `make docs-validate --strict` are active.
@@ -29,7 +33,7 @@
   disconnects its 15 internal `changed.emit` links and the unit-reset button
   before reconnecting, without dropping external `changed` receivers.
   `UnitsEditorMixin.disconnect_unit_signals()` added.
-- **Tests**: **857 local OK** (2 real-Qt skipped); full `make docker-test`
+- **Tests**: **869 local OK** (2 real-Qt skipped); full `make docker-test`
   **exit 0** (43 + 295 + 40 + 373 + 78); real-Qt idempotency tests **2/2 OK**
   (one `changed` emission and one reset after two `connect_signals` calls).
 - **Analyzer**: `qgis-plugin-analyzer>=1.21.1` adopted. `docs validate` audit:
@@ -60,36 +64,28 @@
 
 0. **v3.12.1 portal approval** — ✅ validated/approved; the plugin feed serves
    3.12.1. No action required.
-1. **Review the 12 remaining signal paths (P1)**: six `PreviewSidePanel`
-   connections in `main_dialog.py` and six `task.*` connections in
-   `preview_task_orchestrator.py`; move the panel wiring to `SignalManager` and
-   the task wiring into the orchestrator lifecycle, with matching reconnects.
-2. **P1 optional**: move the six `PreviewSidePanel` connections into
-   `SignalManager` and `SectionFeatureSelector` wiring into
-   `SectionPage.connect_signals()`; never add a disconnect without a matching
-   reconnect on `run()`.
-3. **Manual UI click test**: open/close/reopen the dialog and press “Reset unit
-   styles”; the one-emission/one-reset behavior is already covered by the
-   real-Qt integration test.
-4. **`uv` 0.12.10 → 0.13.0** — blocked by pacman (Manjaro stable serves 0.12.10).
-5. **Interop §9** — start with **B1** (drillhole 3D styles) → B3 → B2 → B4 →
-   Phase A: `docs/plans/implementation_plan_interop_stereonet_3d.md`.
-6. **Optional docs i18n** — native review of the machine-assisted translations;
-   refresh `help/html` with `make docs` (`USER_GUIDE` fr 28 % / de 18 %).
-
-7. **QGIS 3D WP4** — scene action with DEM, vertical scale and cross-section camera.
-8. **QGIS 3D WP5** — coherent VE between terrain and vectors.
-9. **Drillhole Z audit follow-up** — decide whether collar elevation or DEM is
-   authoritative; the exported intervals use DEM (start Z 329–564 m) while
+1. **Map-CRS point layer for stereonet plugins** — current vector output is
+   section-space dip ticks with attitude attributes; add a point layer in the
+   source CRS if a target plugin requires point geometry.
+2. **Phase C interoperability note/checklist** — document the column contract
+   and the "export → open in stereonet plugin" flow.
+3. **Review the 12 remaining signal paths (P1)** — six `PreviewSidePanel` and six
+   `task.*`; move the panel wiring to `SignalManager` and the task wiring into the
+   orchestrator lifecycle.
+4. **Manual UI click test** — open/close/reopen and reset; the one-emission/one-reset
+   behavior is already covered by the real-Qt integration test.
+5. **QGIS 3D WP4** — scene action with DEM, vertical scale and cross-section camera.
+6. **QGIS 3D WP5** — coherent VE between terrain and vectors.
+7. **Drillhole Z audit follow-up** — decide whether collar elevation or DEM is
+   authoritative; the exported intervals start at DEM 329–564 m while
    `Elevation (m)` is 2110–2225 m. Apply a visible 3D line renderer (20–30 m).
-10. **BlenderGIS export P0** — add `SectionFrame`, 3D topography/geology/structures,
-   SHP bundle + manifest, metric CRS, per-unit geology, and a Blender 4.x smoke test
-   (`docs/research/blendergis_export_design.md`).
-11. **Docstring cleanup** — baseline gate is active (`make docs-validate`);
-    fix the 6 `DOCSTRING_MISSING_RETURN`/`Yields` entries and remove them from
-    the baseline. Review the 5 `DOCSTRING_UNKNOWN_RAISE` warnings.
-12. **Close qgis-plugin-analyzer issue #1** — R4–R6 are fixed in 1.19.2; verify the
-   remaining 12 paths and close/update the issue.
+8. **Docstring cleanup** — fix the 6 `Returns`/`Yields` baseline entries and prune
+   the baseline.
+9. **BlenderGIS export P0** — 3D topography/geology/structures, SHP bundle +
+   manifest, metric CRS, per-unit geology, Blender 4.x smoke test.
+10. **`uv` 0.12.10 → 0.13.0** — blocked by pacman (Manjaro stable serves 0.12.10).
+11. **Docs i18n** — native review of the machine-assisted translations; refresh
+   `help/html` with `make docs` (`USER_GUIDE` fr 28 % / de 18 %).
 
 ## 🧾 Remaining debt (documented, non-blocking)
 
