@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Cleanup — dead `core/algorithms.py`**: removed the empty legacy placeholder left after `SecInterp` moved to `sec_interp_plugin.py`; renamed `tests/core/test_algorithms.py` to `test_utils_azimuth.py` (it tested `calculate_line_azimuth`, not the module); docs and vault mirrors updated.
 - **Docstrings — baseline gate**: added `.docs-baseline.json` (31 current findings) and `make docs-validate`, using `--skip-short-docstrings --strict`. Baseline generation/normalization is native in 1.21.1 (issue #2 fixed); new findings fail the target.
 - **Developer tooling — qgis-plugin-analyzer 1.21.1**: adds `--check-types`, `Yields` validation, assert-raises checks, stable JSON baselines (`--baseline`, `--generate-baseline`) and `# noqa: DOCSTRING_*`; 1.21.1 fixes the null-key baseline round-trip (issue #2). With `--skip-short-docstrings` the same 6 errors remain (5 `Returns`, 1 `Yields`); no runtime impact.
 - **Developer tooling — qgis-manage 0.18.1**: adds `qgis-manage docs validate` (delegating to analyzer 1.20), requires `qgis-plugin-analyzer>=1.20.0`, and completes the tool's own Google-style docstrings. `docs validate --skip-short-docstrings` reports the same 6 errors/21 warnings as the analyzer; no runtime impact.
