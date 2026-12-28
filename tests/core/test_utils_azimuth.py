@@ -1,12 +1,10 @@
-"""
-Unit tests for core algorithms.
-"""
+"""Unit tests for the line-azimuth utility."""
 
-from tests.base_test import BaseTestCase
 from sec_interp.core.utils import calculate_line_azimuth
+from tests.base_test import BaseTestCase
 
 
-class TestAlgorithms(BaseTestCase):
+class TestLineAzimuth(BaseTestCase):
     def test_calculate_line_azimuth_horizontal(self):
         """Test azimuth calculation for a horizontal line (East)."""
         azimuth = calculate_line_azimuth([(0, 0), (10, 0)])

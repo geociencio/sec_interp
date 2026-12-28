@@ -60,7 +60,6 @@ The project organization follows a highly modular architecture based on the **Se
   - `data_cache.py` → [[data_cache]] · [doc](code_walkthrough_v2/data_cache.md)
   - `exceptions.py` → [[exceptions]] · [doc](code_walkthrough_v2/exceptions.md)
   - `performance_metrics.py` → [[performance_metrics]] · [doc](code_walkthrough_v2/performance_metrics.md)
-  - `algorithms.py` — Reserved placeholder for pure business-logic algorithms → [[layer_core]]
   - `domain/` — DTOs `ProfileData`, `GeologySegment`; modules `dtos.py`, `entities.py`, `enums.py`, `spatial_meta.py`, `task_inputs.py` → [[domain]] · [[layer_core_domain]] · [doc](code_walkthrough_v2/domain.md)
   - `interfaces/` — ABCs/ports for DI (`IGeologyService`, `IDrillholeService`, `IPreviewService`, `SettingsStore`, …) → [[layer_core_interfaces]]
   - `models/settings_model.py` — Typed settings → [[layer_core_models]]

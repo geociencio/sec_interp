@@ -13,10 +13,15 @@ cssclass: secinterp-note
 
 # `core/` — Paquete Raíz del Núcleo
 
-> [!abstract] Resumen en una línea
-> Paquete `core/` (2 archivos): `__init__.py`, `algorithms.py` — la **raíz del núcleo** de SecInterp: un docstring que marca la capa de negocio QGIS-agnóstica y un módulo `algorithms.py` reservado (residual) para algoritmos puros.
+> [!note] Actualización 2026-12-27
+> `core/algorithms.py` fue eliminado (código muerto). Las referencias a
+> `algorithms.py` en el resto de esta nota son históricas; el paquete `core/`
+> contiene ahora solo `__init__.py`.
 
-**Ruta**: `core/` (2 archivos, 20 líneas)
+> [!abstract] Resumen en una línea
+> Paquete `core/` (1 archivo): `__init__.py` — la **raíz del núcleo** de SecInterp: un docstring que marca la capa de negocio QGIS-agnóstica.
+
+**Ruta**: `core/` (1 archivo, 7 líneas)
 **Clase/Función principal**: *(ninguna — paquete de organización)*
 **Capa**: Core (QGIS-agnóstico)
 **Tags**: #secinterp #core #general

@@ -12,6 +12,10 @@ cssclass: secinterp-note
 
 # 🧭 Capa `core/` — Núcleo QGIS-agnóstico
 
+> [!note] Actualización 2026-12-27
+> `core/algorithms.py` fue eliminado (código muerto); el paquete `core/` contiene
+> ahora solo `__init__.py`. Las referencias a `algorithms.py` más abajo son históricas.
+
 > [!abstract]
 > Hub de navegación del paquete `core/`: la capa de negocio QGIS-agnóstica de
 > SecInterp. Reúne el orquestador central (`controller`), la persistencia de
@@ -76,7 +80,7 @@ graph TD
 
 | Nota | Fuente | Rol |
 |------|--------|-----|
-| [[core]] | `core/` (2 archivos, 20 líneas) | Raíz del paquete: docstring de capa y `algorithms.py` residual |
+| [[core]] | `core/` (1 archivo, 7 líneas) | Raíz del paquete: solo el docstring de capa |
 | [[config]] | `core/config.py` (253 líneas) | `ConfigService`: persistencia vía `QgsSettings` y `PluginSettings` validado |
 | [[controller]] | `core/controller.py` (425 líneas) | `ProfileController`: orquesta los 4 dominios con adapters y caché granular |
 | [[data_cache]] | `core/data_cache.py` (169 líneas) | `DataCache`: caché en memoria por buckets con TTL (`ICacheService`) |
@@ -99,9 +103,8 @@ graph TD
 
 ### [[core]] — raíz del paquete
 
-**Fuente**: `core/` (2 archivos, 20 líneas)
-**Rol**: Docstring que declara la capa de negocio QGIS-agnóstica y módulo
-`algorithms.py` reservado para algoritmos puros.
+**Fuente**: `core/` (1 archivo, 7 líneas)
+**Rol**: Docstring que declara la capa de negocio QGIS-agnóstica.
 **Leer cuando**: necesites el punto de entrada conceptual del núcleo o verificar
 qué significa "QGIS-agnóstico" en este proyecto.
 
